@@ -1,4 +1,4 @@
-go.kacmar.sk/debuginfod v0.5.0 h1:aT40g5r7cBDULWhCTtEsf3Q7CQRv2LEE4iFBA6EgfAQ=
-go.kacmar.sk/debuginfod v0.5.0/go.mod h1:NQnca2PJtDTclDxS2v0kBX0A0r6ioiapK7ISOi0ya6I=
+go.kacmar.sk/debuginfod v0.6.0 h1:ltmOB089aMVk/x8osVa2IhtIRQoEdSlz0hd6dg1rJF0=
+go.kacmar.sk/debuginfod v0.6.0/go.mod h1:0dK9xVRdeqXM+O5ZB31P6XCUqfGT8ex2u0WH+tfIuDU=
 golang.org/x/sync v0.22.0 h1:SZjpbeLmrCk4xhRSZFNZW5gFUeCeFgjekvI/+gfScek=
 golang.org/x/sync v0.22.0/go.mod h1:9xrNwdLfx4jkKbNva9FpL6vEN7evnE43NNNJQ2LF3+0=
