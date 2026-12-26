@@ -1,4 +1,4 @@
-.PHONY: build build-release install uninstall test test-unit test-e2e test-e2e-coverage clean lint fmt install-tools doc
+.PHONY: build build-release install uninstall test test-unit test-e2e test-e2e-coverage clean lint fmt doc audit
 
 BINARY = crack
 ENTRYPOINT = ./cmd/crack
@@ -23,9 +23,12 @@ LDFLAGS = -X go.kacmar.sk/crack/internal/version.Version=$(VERSION) \
           $(EXTRA_LDFLAGS)
 RELEASE_LDFLAGS = -s -w $(LDFLAGS)
 GO_BUILD = CGO_ENABLED=$(CGO_ENABLED) go build $(EXTRA_GOFLAGS)
+GO_TOOL = go tool -modfile=tools/tools.mod
 
 build:
 	$(GO_BUILD) -tags debug -ldflags "$(LDFLAGS)" -o $(BINARY) $(ENTRYPOINT)
+
+build-release audit: export GOTOOLCHAIN := auto
 
 build-release: lint test
 	@mkdir -p $(DIST_DIR)/$(VERSION)
@@ -68,16 +71,13 @@ clean:
 
 lint:
 	go vet ./...
-	staticcheck ./...
-	gosec -quiet ./...
+	$(GO_TOOL) staticcheck ./...
+
+audit:
+	$(GO_TOOL) govulncheck ./...
 
 fmt:
-	goimports -l -w .
-
-install-tools:
-	go install golang.org/x/tools/cmd/goimports@v0.49.0
-	go install honnef.co/go/tools/cmd/staticcheck@v0.8.1
-	go install github.com/securego/gosec/v2/cmd/gosec@v2.28.0
+	$(GO_TOOL) goimports -l -w .
 
 doc:
 	@mkdir -p docs

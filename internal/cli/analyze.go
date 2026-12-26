@@ -287,7 +287,7 @@ func (a *App) setupLogging(logFile, logLevel string) (func(), error) {
 	var logOutput io.Writer = os.Stderr
 	cleanup := func() {}
 	if logFile != "" {
-		f, err := os.Create(logFile) // #nosec G304 -- user-provided log file path
+		f, err := os.Create(logFile)
 		if err != nil {
 			return nil, fmt.Errorf("failed to open log file: %w", err)
 		}

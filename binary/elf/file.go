@@ -196,7 +196,6 @@ func (b *File) loadDynEntries() ([]DynEntry, error) {
 	if b.file.Class == elf.ELFCLASS64 {
 		entrySize = 16
 		readEntry = func(d []byte) (elf.DynTag, uint64) {
-			// #nosec G115 -- ELF spec tag values fit in DynTag's underlying int.
 			tag := elf.DynTag(b.file.ByteOrder.Uint64(d[:8]))
 			return tag, b.file.ByteOrder.Uint64(d[8:16])
 		}

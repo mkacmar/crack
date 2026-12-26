@@ -73,12 +73,10 @@ func detectGoBuildInfo(b Binary) (toolchain.Toolchain, bool) {
 		return tc, true
 	}
 	start := 32 + n
-	// #nosec G115 -- start <= len(data) since binary.Uvarint cannot consume more bytes than its input.
 	remaining := uint64(len(data) - start)
 	if length > remaining {
 		return tc, true
 	}
-	// #nosec G115 -- length <= remaining (checked above), which fits in int.
 	vers := string(data[start : start+int(length)])
 	if v, ok := parseGoVersion(vers); ok {
 		tc.Version = v

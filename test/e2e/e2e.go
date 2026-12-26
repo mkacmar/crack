@@ -52,7 +52,7 @@ func RunRuleTests(t *testing.T, rule string, cases []TestCase) {
 			binaryPath := filepath.Join(binariesDir, tc.Binary)
 
 			sarifPath := filepath.Join(t.TempDir(), "result.sarif")
-			cmd := exec.Command( // #nosec G204 -- test code with controlled inputs
+			cmd := exec.Command(
 				crackBin,
 				"analyze",
 				"--rules="+rule,
@@ -137,7 +137,7 @@ func matchesMessage(got, want string) bool {
 func getRuleResult(t *testing.T, sarifPath, rule string) (Expectation, string) {
 	t.Helper()
 
-	data, err := os.ReadFile(sarifPath) // #nosec G304 -- test code with controlled paths
+	data, err := os.ReadFile(sarifPath)
 	if err != nil {
 		t.Fatalf("failed to read SARIF: %v", err)
 	}
